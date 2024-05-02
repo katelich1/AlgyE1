@@ -3,6 +3,10 @@ fibonacci :: Int -> Int
 fibonacci n | n == 0 || n == 1 = n
             | n > 0 = fibonacci (n-1) + fibonacci (n-2)
 
+listaDeFibonacci :: Int -> Int -> [Int]
+listaDeFibonacci n i | fibonacci n >= i = [fibonacci n]  
+                     | otherwise = fibonacci n : listaDeFibonacci (n+1) i
+
 -- EJERCICIO 2 --
 parteEntera :: Float -> Int
 parteEntera x | x >= 0 && x <1 = 0
@@ -130,19 +134,83 @@ buscoRestoCero n i | mod n i == 0 = i
                    | otherwise = buscoRestoCero n (i+1)
 -- b
 esPrimo :: Int -> Bool
-esPrimo n = menorDivisor n == n 
---c ME AYUDE CON CHAT GPT PARA JUNTAR LOS DIVISORES
-juntoDivisores :: Int -> [Int]
-juntoDivisores n = divisoresRecursivos n 2 []
+esPrimo n | n==1 = False
+          | otherwise = menorDivisor n == n 
+--c ME AYUDE CON CHAT GPT PARA JUNTAR LOS DIVISORES, pero al final no lo use
+-- juntoDivisores :: Int -> [Int]
+-- juntoDivisores n = divisoresRecursivos n 2 []
 
-divisoresRecursivos :: Int -> Int -> [Int] -> [Int]
-divisoresRecursivos n i acc
-    | i > n = acc
-    | mod n i == 0 = divisoresRecursivos n (i + 1) (acc ++ [i])
-    | otherwise = divisoresRecursivos n (i + 1) acc
+-- divisoresRecursivos :: Int -> Int -> [Int] -> [Int]
+-- divisoresRecursivos n i acc
+--     | i > n = acc
+--     | mod n i == 0 = divisoresRecursivos n (i + 1) (acc ++ [i])
+--     | otherwise = divisoresRecursivos n (i + 1) acc
 
 sonCoprimos :: Int -> Int -> Bool
 sonCoprimos n m = not (buscoRestoCero n 2 == buscoRestoCero m 2 )
+
+buscoElemento :: Int -> [Int] -> Int --REQUIERE t/=[]
+buscoElemento n (x:xs) | n==1 = x
+                       | otherwise = buscoElemento (n-1) (xs)
+
+listaDePrimos :: Int -> [Int]
+listaDePrimos n | esPrimo n = n : listaDePrimos (n+1)
+                | otherwise = listaDePrimos (n+1)
+
+nEsimoPrimo :: Int -> Int
+nEsimoPrimo n = (buscoElemento n (listaDePrimos 2))
+
+-- EJERCICIO 17 --
+pertenece :: (Eq t) => t -> [t]-> Bool
+pertenece _ [] = False
+pertenece x (y:xs) | x==y =True
+                   | otherwise = pertenece x xs
+
+esFibonacci :: Int -> Bool
+esFibonacci n = pertenece n (listaDeFibonacci 1 n)
+
+-- EJERCICIO 18 --
+mayorDigitoPar :: Int -> Int 
+mayorDigitoPar n | (cantDigitos n == 1 && mod n 2 == 0) = n
+                 | (cantDigitos n == 1 && mod n 2 /= 0) = -1
+                 | maximo (listaPares n) == 0 = -1
+                 | otherwise = maximo (listaPares n)
+
+listaPares :: Int -> [Int]
+listaPares n | cantDigitos n == 1 && mod n 2 == 0 = [n]
+             | cantDigitos n == 1 && mod n 2 /=0 = []
+             | mod (iesimoDigito n (cantDigitos n)) 2 == 0 = iesimoDigito n (cantDigitos n) : listaPares ( div n 10)
+             | otherwise = listaPares (div n 10)
+
+maximo :: [Int] -> Int
+maximo t | t==[] = 0
+         | longitud(t)==1 = head(t)
+         | head (t) <= head (tail(t)) = maximo (quitar (head(t)) t) 
+         | head (t) >= head (tail(t)) = maximo (quitar (head(tail(t))) t)
+
+quitar :: (Eq t) => t -> [t] -> [t]
+quitar x xs | pertenece x xs == False = xs
+            | head (xs) == x = tail (xs)
+            | pertenece x (tail (xs)) == True = (head (xs) : quitar x (tail (xs)))
+
+longitud :: (Eq t) => [t] -> Int
+longitud [] = 0
+longitud (x:xs) = 1 + longitud (xs)
+
+-- EJERCICIO 19 -- 
+esSumaInicialDePrimos :: Int -> Bool
+esSumaInicialDePrimos n = pertenece n (listaSumaMPrimos n)
+
+sumaMPrimos :: Int -> Int
+sumaMPrimos m | m==1 = 2
+              | otherwise = sumaMPrimos (m-1) + (nEsimoPrimo m)
+
+listaSumaMPrimos :: Int -> [Int]
+listaSumaMPrimos n | n==1 = [nEsimoPrimo n] 
+                   | otherwise = sumaMPrimos n : listaSumaMPrimos (n-1)
+-- EJERCICIO 20 --
+tomaValorMax :: Int -> Int -> Int
+tomaValorMax a b 
 
 
 
