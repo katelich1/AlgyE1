@@ -183,10 +183,16 @@ listaPares n | cantDigitos n == 1 && mod n 2 == 0 = [n]
              | otherwise = listaPares (div n 10)
 
 maximo :: [Int] -> Int
-maximo t | t==[] = 0
-         | longitud(t)==1 = head(t)
-         | head (t) <= head (tail(t)) = maximo (quitar (head(t)) t) 
-         | head (t) >= head (tail(t)) = maximo (quitar (head(tail(t))) t)
+maximo [] = 0
+maximo [x]=x
+maximo (x:xs) | x>ultimo(xs) = x
+              | x<ultimo(xs) = ultimo(x:xs)
+maximo (x:y:xs)    | x>=y = maximo (x:xs)
+                   | otherwise = maximo (y:xs)
+
+ultimo :: [t] -> t
+ultimo [x] = x
+ultimo (_:xs) = ultimo xs
 
 quitar :: (Eq t) => t -> [t] -> [t]
 quitar x xs | pertenece x xs == False = xs
@@ -209,8 +215,41 @@ listaSumaMPrimos :: Int -> [Int]
 listaSumaMPrimos n | n==1 = [nEsimoPrimo n] 
                    | otherwise = sumaMPrimos n : listaSumaMPrimos (n-1)
 -- EJERCICIO 20 --
-tomaValorMax :: Int -> Int -> Int
-tomaValorMax a b 
+tomaValorMax :: Int -> Int-> Int
+tomaValorMax a b | a==b = a
+           | (sumaDivisores a)<(sumaDivisores b) = tomaValorMax (a+1) b
+           | otherwise = tomaValorMax a (b-1)
+sumaDivisores :: Int -> Int
+sumaDivisores 0 = 0
+sumaDivisores n = sumaDivAux n 1
+sumaDivAux :: Int -> Int -> Int 
+sumaDivAux n i | n==i = n
+               | mod n i == 0 = i + sumaDivAux n (i+1)
+               | otherwise = sumaDivAux n (i+1)
+
+-- EJERCICIO 21 -- 
+-- pitagoras :: Int -> Int -> Int -> Int
+-- pitagoras _ _ 0 = 1
+-- pitagoras m n r = pitagorasAux 0 0 m n r
+-- pitagorasAux :: Int -> Int -> Int -> Int -> Int -> Int 
+-- pitagorasAux p q limiteP limiteQ r
+--  | p> limiteP = 0
+--  | q> limiteQ = pitagorasAux (p+1) 0 limiteP limiteQ r
+--  | pitagorasEc p q r = 1 + pitagorasAux p (q+1) limiteP limiteQ r
+--  |otherwise = pitagorasAux p (q+1) limiteP limiteQ r
+-- pitagorasEc :: Int -> Int -> Int -> Bool
+-- pitagorasEc x y z = (x^2 + y^2) <= z^2
+
+pitagoras :: Integer ->Integer ->Integer ->Integer
+pitagoras m n r | m == -1 = 0
+                | otherwise = cuantosMenores m n r + pitagoras (m-1) n r
+
+
+cuantosMenores :: Integer -> Integer -> Integer -> Integer
+cuantosMenores a b r    | b == -1 = 0
+                        | a^2 + b^2 <= r^2 = 1 + cuantosMenores a (b-1) r
+                        | otherwise = cuantosMenores a (b-1) r
+                      
 
 
 
