@@ -1,0 +1,46 @@
+-- EJERCICIO 1 --
+--1
+longitud :: [t] -> Int
+longitud [] = 0
+longitud [x] = 1
+longitud (x:xs) = 1 + longitud (xs)
+
+sumaVotos :: [Int] -> Int
+sumaVotos [] = 0
+sumaVotos [x] = x
+sumaVotos (x:xs) = x + sumaVotos (xs)
+
+votosEnBlanco :: [(String,String)] -> [Int] -> Int -> Int
+votosEnBlanco [] [] y = y
+votosEnBlanco _ (vs) cantVotos = (cantVotos - sumaVotos (vs))
+-- 2
+formulasValidas :: [(String,String)] -> Bool 
+formulasValidas [] = True
+formulasValidas ((a,b):xs) | not (comparoEnUpla (a,b)) = False
+                           | pertenece a xs || pertenece b xs = False
+                           | otherwise = formulasValidas xs
+
+comparoEnUpla :: (String,String) -> Bool
+comparoEnUpla (x,y) = x/=y
+
+pertenece :: String -> [(String,String)] -> Bool
+pertenece e [] = False
+pertenece e ((a,b):xs) | e == a = True
+                       | e == b = True
+                       | otherwise = pertenece e xs
+-- 3 
+porcentajeDeVotos :: String -> [(String,String)] -> [Int] -> Float
+porcentajeDeVotos presi ((a,b):xs) (v:vs) = division ((cantidadDeVotos presi ((a,b):xs) (v:vs))*100) (sumaVotos(v:vs))
+
+cantidadDeVotos :: String -> [(String,String)] -> [Int] -> Int
+cantidadDeVotos presi ((pre,vi):xs) (v:vs) | presi == pre = v
+                                           | otherwise = cantidadDeVotos presi xs vs
+
+division :: Int -> Int -> Float
+division a b = (fromIntegral a) / (fromIntegral b)
+-- 4
+proximoPresidente :: [(String,String)] -> [Int] -> String
+proximoPresidente ((pr,vi):[]) _ = pr
+proximoPresidente ((pr1,vi1):(pr2,v2):xs) votos
+  | cantidadDeVotos pr1 ((pr1,vi1):(pr2,v2):xs) votos >= cantidadDeVotos pr2 ((pr1,vi1):(pr2,v2):xs) votos = proximoPresidente ((pr1,vi1):xs) votos
+  | otherwise = proximoPresidente ((pr2,v2):xs) votos
