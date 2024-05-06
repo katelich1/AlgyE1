@@ -1,0 +1,32 @@
+-- EJERCICIO 1 --
+hayQueCodificar :: Char -> [(Char,Char)] -> Bool
+hayQueCodificar _ [] = False
+hayQueCodificar c ((a,b):xs) | c == a = True
+                             | otherwise = hayQueCodificar c (xs)
+-- EJERCICIO 2 --
+cuantasVecesHayQueCodificar :: Char -> [Char] -> [(Char,Char)] -> Int
+cuantasVecesHayQueCodificar _ _ [] = 0
+cuantasVecesHayQueCodificar c (frase:xs) ((a,b):ys) | not (hayQueCodificar c ((a,b):ys)) = 0
+                                                    | otherwise = aparicionesDeC c (frase:xs)
+
+aparicionesDeC :: Char -> [Char] -> Int
+aparicionesDeC c [] = 0
+aparicionesDeC c (frase:xs) | c == frase = 1 + aparicionesDeC c xs
+                            | otherwise = aparicionesDeC c xs
+-- EJERCICIO 3 --
+laQueMasHayQueCodificar :: [Char] -> [(Char,Char)] -> Char
+laQueMasHayQueCodificar [letra] mapeo = letra 
+laQueMasHayQueCodificar (letra1:letra2:ls) mapeo | not(hayQueCodificar (letra1) mapeo) = laQueMasHayQueCodificar (letra2:ls) mapeo 
+                                                 | (cuantasVecesHayQueCodificar letra1 (letra1:letra2:ls) mapeo) >= (cuantasVecesHayQueCodificar letra2 (letra1:letra2:ls) mapeo) = laQueMasHayQueCodificar (letra1:ls) mapeo
+                                                 | otherwise = laQueMasHayQueCodificar (letra2:ls) mapeo
+-- EJERCICIO 4 --
+codificarFrase :: [Char] -> [(Char,Char)] -> [Char]
+codificarFrase [] _ = []
+codificarFrase frase [] = frase
+codificarFrase [l] ((a,b):xs) = [codificarLetra l ((a,b):xs)]
+codificarFrase (letra1:letra2:ls) ((a,b):xs) = codificarLetra letra1 ((a,b):xs) : codificarFrase (letra2:ls) ((a,b):xs)
+ 
+codificarLetra :: Char -> [(Char,Char)] -> Char
+codificarLetra l ((a,b):xs) | not (hayQueCodificar l ((a,b):xs)) = l
+                            | l == a = b 
+                            | otherwise = codificarLetra l xs
