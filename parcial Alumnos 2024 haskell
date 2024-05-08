@@ -1,0 +1,56 @@
+sumaNotas :: [Int] -> Int
+sumaNotas [] = 0
+sumaNotas [n1] = n1
+sumaNotas (n1:ns) = n1 + sumaNotas ns
+
+cantidadDeNotas :: [Int] -> Int
+cantidadDeNotas [] = 0
+cantidadDeNotas [n] = 1
+cantidadDeNotas (n:xs) = 1 + cantidadDeNotas xs 
+
+aproboMasDeNMaterias :: [([Char],[Int])] -> [Char] -> Int -> Bool
+aproboMasDeNMaterias [] _ _ = False
+aproboMasDeNMaterias ((alumno,(n1:xs)):ys) alum n = (n<(materiasAprobadas (extraerUplaAlum ((alumno,(n1:xs)):ys) alum)))
+
+materiasAprobadas :: ([Char],[Int]) -> Int
+materiasAprobadas (alumno, [n1] ) | n1>=4 = 1
+                                  | otherwise = 0
+materiasAprobadas (alumno,(n1:xs)) | n1>=4 = 1 + materiasAprobadas  (alumno,(xs)) 
+                                   | otherwise = materiasAprobadas  (alumno,(xs))
+
+buenosAlumnos :: [([Char],[Int])] -> [[Char]]
+buenosAlumnos [] = [] 
+buenosAlumnos [(alum,(n1:xs))] | promedioAlumno (alum,(n1:xs)) >= 8 && (cantidadDeNotas(n1:xs)==materiasAprobadas(alum,(n1:xs))) = [alum]
+                               | otherwise = []
+buenosAlumnos ((al1,(n1:xs)):zs) | promedioAlumno (al1,(n1:xs)) >= 8 && (cantidadDeNotas(n1:xs)==materiasAprobadas(al1,(n1:xs)))= al1 : buenosAlumnos zs
+                                 | otherwise = buenosAlumnos zs
+
+promedioAlumno :: ([Char],[Int]) -> Float
+promedioAlumno (al,[]) = 0
+promedioAlumno (al,(n1:xs)) = fromIntegral (sumaNotas (n1:xs)) / fromIntegral (cantidadDeNotas (n1:xs))
+
+extraerUplaAlum ::  [([Char],[Int])] -> [Char] -> ([Char],[Int])
+extraerUplaAlum ((al1,(n1:xs)):zs) alum | al1==alum = (al1,(n1:xs))
+                                        | otherwise = extraerUplaAlum (zs) alum
+
+mejorPromedio :: [([Char],[Int])] -> [Char]
+mejorPromedio [] = []
+mejorPromedio [(al,[notas])]= al
+mejorPromedio [(al1,(n1:xs)),(al2,(n2:ys))] | promedioAlumno(al1,(n1:xs))>= promedioAlumno (al2,(n2:ys)) = al1
+                                            | otherwise = al2
+mejorPromedio ((al1,(n1:xs)):(al2,(n2:ys)):zs) | promedioAlumno(al1,(n1:xs))>= promedioAlumno (al2,(n2:ys)) = mejorPromedio ((al1,(n1:xs)):zs)
+                                               | otherwise = mejorPromedio ((al2,(n2:ys)):zs)
+
+mejorPromedioAux :: [([Char],[Int])] -> Float 
+mejorPromedioAux ((al1,(n1:xs)):(al2,(n2:ys)):zs) = promedioAlumno (extraerUplaAlum ((al1,(n1:xs)):(al2,(n2:ys)):zs) (mejorPromedio ((al1,(n1:xs)):(al2,(n2:ys)):zs)))
+
+seGraduoConHonores ::  [([Char],[Int])] -> Int -> [Char] -> Bool
+seGraduoConHonores [] _ _ = False
+seGraduoConHonores ((al1,(n1:xs)):zs) cantMaterias alum | alum == al1 = (aproboMasDeNMaterias ((al1,(n1:xs)):zs) al1 (cantMaterias-1)) && (pertenece al1 (buenosAlumnos ((al1,(n1:xs)):zs))) && (promedioAlumno (al1,(n1:xs)) > (mejorPromedioAux ((al1,(n1:xs)):zs) -1))
+                                                        | otherwise = seGraduoConHonores zs cantMaterias alum 
+
+pertenece :: (Eq t) => [t] -> [[t]] -> Bool
+pertenece [] _ = False
+pertenece _ [] = False
+pertenece (t) ((t1:xs)) | t==t1 = True
+                        | otherwise = pertenece t xs
