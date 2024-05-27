@@ -123,4 +123,52 @@ def elRango(num:float)->str:
             return res
         return res
     return res
-# def trabajo_o_vacaciono (sexo:str,edad:int)->str:
+def trabajo_o_vacaciono (sexo:str,edad:int)->str:
+    if ((sexo=="F" and 18<edad<60) or (sexo=="M" and 18<edad<65)):
+         res=print("Te toca trabajar")
+    else: 
+        res=print("Andá de vacaciones")
+    return res
+# EJERCICIO 6
+def num1al10():
+    i=1
+    while i<11:
+        res=print(i)
+        i=i+1
+    return res
+def numPares1al40():
+    i=1
+    while i<41:
+        if es_par(i):
+            res=print(i)
+        i=i+1
+    return res
+def eco():
+    i=1
+    while i<11:
+        res=print("eco")
+        i=i+1
+    return res
+def despegue (n:int):
+    i=n
+    while i>0:
+        res=print(i)
+        i=i-1
+    return res
+def viaje_en_tiempo(añoP:int,añoLL:int) ->str:
+    i=añoP-1
+    while i>=añoLL:
+        res=print("Viajó un año al pasado, estamos en el año:" + repr(i))
+        i=i-1
+    return res
+def viaje_temporal2(añoP:int) -> str:
+    i=añoP-20
+    while i>=(-384):
+        if i>=0:
+            res=print("Viajó 20 años al pasado, estamos en el año:" + repr(i))
+        else:
+            res=print("Viajó 20 años al pasado, estamos en el año:" + repr(-i) + " a.c")
+        i=i-20
+    return res
+
+# FALTAN EJ 7,8,9
