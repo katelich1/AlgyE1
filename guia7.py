@@ -1,6 +1,6 @@
-# PRIMERA PARTE
+# PARTE 1
 # EJERCICIO 1
-def pertenece(s:list[int],e:int)-> bool: #otra opc, sin definir res, simplemente return
+def pertenece(s:[int],e:int)-> bool: #otra opc, sin definir res, simplemente return
     res:bool=False
     for i in range(len(s)):
         if s[i]==e:
@@ -8,7 +8,7 @@ def pertenece(s:list[int],e:int)-> bool: #otra opc, sin definir res, simplemente
     return res
 #de nuevo, puedo poner for i in s, y despues if i==e
 #veamos con while
-def pertenece2(s:list[int],e:int)->bool:
+def pertenece2(s:[int],e:int)->bool:
     res:bool=False
     i:int=0
     longitud_lista=len(s)
@@ -17,13 +17,63 @@ def pertenece2(s:list[int],e:int)->bool:
             res=True
         i=i+1
     return res
-
-def suma_total (s:list[int]) -> int:
+# EJERCICIO 2
+def divide_a_todos(s:[int],e:int) -> bool:
+    res:bool=False
+    i:int=0
+    contador_divisores:int=0
+    while i<len(s) :
+        if (s[i])%e==0:
+            contador_divisores=contador_divisores+1
+        i=i+1
+    res=contador_divisores==(len(s))
+    return res
+# EJERCICIO 3
+def suma_total (s:[int]) -> int:
     res:int=0 # tambien puedo poner for i in s, y luego res= res + i
     for i in range(len(s)): #0,1,....,len(s), podria poner range(2,len(s),23 y ahi arranca desde 2 y se  mueve de a 3 pasos
         res = res + s[i]
     return res
-
+# EJERCICIO 4
+def ordenados(s:[int]) -> bool:
+    res:bool=False
+    i:int=0
+    cuento_orden:int=0
+    longitud_acotada:int=(len(s)-1)
+    while i<longitud_acotada:
+       if s[i]<s[i+1]:
+           cuento_orden = cuento_orden+1
+       i=i+1
+    res=cuento_orden==(len(s)-1)
+    return res
+# EJERCICIO 5
+def palabra_long7(s:[str])->bool:
+    res:bool=False
+    i:int=0
+    contador_palabras7:int=0
+    while i<len(s):
+        if len(s[i])>7:
+            contador_palabras7=1
+        i=i+1
+    res=(contador_palabras7>0)
+    return res
+# EJERCICIO 6
+def palindromo(s:str)->bool:
+    res:bool=False
+    i:int=0
+    j:int=1
+    contador_iguales:int=0
+    while i < (len(s)-j):
+        if s[i]==s[(len(s)-j)]:
+            contador_iguales=contador_iguales+1
+        i=i+1
+        j=j+1
+    if len(s)%2==0:
+        res=(contador_iguales==(len(s)/2))
+    else:
+        res=(contador_iguales==((len(s)-1)/2))
+    return res
+    return res
 def fortaleza(contraseña:str) -> str: #otra opc, una funcion q recibe 3 parametro para ver si tiene, veo si tiene mayus, minus y num.(ej funcion ver_char('A','Z',contraseña))
     res:str="AMARILLO"
     tiene_minuscula:bool=False
