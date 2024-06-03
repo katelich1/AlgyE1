@@ -1,7 +1,8 @@
+from typing import List, Dict, Tuple
 import random
 # PARTE 1
 # EJERCICIO 1
-def pertenece(s:[int],e:int)-> bool: #otra opc, sin definir res, simplemente return
+def pertenece(s:List[int],e:int)-> bool: #otra opc, sin definir res, simplemente return
     res:bool=False
     for i in range(len(s)):
         if s[i]==e:
@@ -9,7 +10,7 @@ def pertenece(s:[int],e:int)-> bool: #otra opc, sin definir res, simplemente ret
     return res
 #de nuevo, puedo poner for i in s, y despues if i==e
 #veamos con while
-def pertenece2(s:[int],e:int)->bool:
+def pertenece2(s:List[int],e:int)->bool:
     res:bool=False
     i:int=0
     longitud_lista=len(s)
@@ -19,7 +20,7 @@ def pertenece2(s:[int],e:int)->bool:
         i=i+1
     return res
 # EJERCICIO 2
-def divide_a_todos(s:[int],e:int) -> bool:
+def divide_a_todos(s:List[int],e:int) -> bool:
     res:bool=False
     i:int=0
     contador_divisores:int=0
@@ -30,13 +31,13 @@ def divide_a_todos(s:[int],e:int) -> bool:
     res=contador_divisores==(len(s))
     return res
 # EJERCICIO 3
-def suma_total (s:[int]) -> int:
+def suma_total (s:List[int]) -> int:
     res:int=0 # tambien puedo poner for i in s, y luego res= res + i
     for i in range(len(s)): #0,1,....,len(s), podria poner range(2,len(s),23 y ahi arranca desde 2 y se  mueve de a 3 pasos
         res = res + s[i]
     return res
 # EJERCICIO 4
-def ordenados(s:[int]) -> bool:
+def ordenados(s:List[int]) -> bool:
     res:bool=False
     i:int=0
     cuento_orden:int=0
@@ -48,7 +49,7 @@ def ordenados(s:[int]) -> bool:
     res=cuento_orden==(len(s)-1)
     return res
 # EJERCICIO 5
-def palabra_long7(s:[str])->bool:
+def palabra_long7(s:List[str])->bool:
     res:bool=False
     i:int=0
     contador_palabras7:int=0
@@ -95,7 +96,7 @@ def fortaleza(contraseña:str) -> str: #otra opc, una funcion q recibe 3 paramet
     return res
 
 # EJERCICIO 8
-def saldo_actual(movimientos:[(str,int)]) -> int:
+def saldo_actual(movimientos:List[(str,int)]) -> int:
     res:int=0
     saldo_a_favor:int=0
     saldo_en_contra:int=0
@@ -109,7 +110,7 @@ def saldo_actual(movimientos:[(str,int)]) -> int:
 # EJERCICIO 9
 def tiene_3_vocales (palabra:str) -> bool:
     res:bool=False
-    vocales:[chr]=['a','e','i','o','u','A','E','I','O','U']
+    vocales:List[chr]=['a','e','i','o','u','A','E','I','O','U']
     cantvoc:int=0
     for letra in palabra:
         for vocal in vocales:
@@ -118,7 +119,7 @@ def tiene_3_vocales (palabra:str) -> bool:
     return (cantvoc>=3)
 # SEGUNDA PARTE
 # EJERCICIO 1
-def lista_nums(s:[int]) -> [int]:
+def lista_nums(s:List[int]) -> List[int]:
     i:int=0
     for i in range(len(s)):
         if s[i]%2==0:
@@ -132,8 +133,8 @@ def lista_nums(s:[int]) -> [int]:
 #     return s
 
 #EJERCICIO 2
-def l_nums(s:[int])->[int]:
-    res:[int]=[]
+def l_nums(s:List[int])->List[int]:
+    res:List[int]=[]
     for num in s:
         if num%2==0:
             res.append(0)
@@ -141,9 +142,9 @@ def l_nums(s:[int])->[int]:
             res.append(num)
     return res
 #EJERCICIO 3
-def sin_vocales(palabra:list[chr])-> list[chr]:
-    res:[chr]=''
-    vocales:[chr]=['a','e','i','o','u','A','E','I','O','U']
+def sin_vocales(palabra:List[chr])-> List[chr]:
+    res:List[chr]=''
+    vocales:List[chr]=['a','e','i','o','u','A','E','I','O','U']
     i:int=0
     for i in range (len(palabra)):
         if palabra[i] not in vocales:
@@ -151,9 +152,9 @@ def sin_vocales(palabra:list[chr])-> list[chr]:
         i=i+1
     return res
 # EJERCICIO 4
-def reemplazar_vocales(s:[chr]) -> [chr]:
-    res:[chr]=''
-    vocales:[chr]=['a','e','i','o','u']
+def reemplazar_vocales(s:List[chr]) -> List[chr]:
+    res:List[chr]=''
+    vocales:List[chr]=['a','e','i','o','u']
     i:int=0
     for i in range (len(s)):
         if s[i] in vocales:
@@ -163,8 +164,8 @@ def reemplazar_vocales(s:[chr]) -> [chr]:
         i += 1
     return res
 # EJERCICIO 5
-def da_vuelta_str(s:[chr])->[chr]:
-    res:[chr]=''
+def da_vuelta_str(s:List[chr])->List[chr]:
+    res:List[chr]=''
     i:int=0
     for i in range (len(s)):
         res += s[(len(s)-i-1)]
@@ -173,7 +174,7 @@ def da_vuelta_str(s:[chr])->[chr]:
 # o uso s.reverse() ?
 
 # EJERCICIO 6 (USO '' O []??)
-def eliminar_repetidos(s:[chr])->[chr]:
+def eliminar_repetidos(s:List[chr])->List[chr]:
     res = []
     for letra in s:
         if letra not in res:
@@ -183,7 +184,7 @@ def eliminar_repetidos(s:[chr])->[chr]:
 #otra idea: whiel s.count(letra)!=1 : remove.(letra). Sino del s[letra] (?)
 
 # TERCERA PARTE
-def aprobado (notas:[int]) -> int:
+def aprobado (notas:List[int]) -> int:
     re:int=0
     i:int=0
     mayores_a_4:int=0
@@ -206,16 +207,16 @@ def aprobado (notas:[int]) -> int:
 
 # CUARTA PARTE
 # EJERCICIO 1
-def nombres ()->[str]:
-    res:[str]=[]
+def nombres ()->List[str]:
+    res:List[str]=[]
     nombre= input("Ingrese los nombres de los estudiantes. Para finalizar, ingrese 'listo'")
     while nombre.lower() != "listo":
         res.append(nombre)
         nombre= input("Ingrese los nombres de los estudiantes. Para finalizar, ingrese 'listo'")
     return res
 # EJERCICIO 2
-def historial_monedero() -> [(str,int)]:
-    res:[(str,int)]=[]
+def historial_monedero() -> List[(str,int)]:
+    res:List[(str,int)]=[]
     accion=input("Seleccione 'C' para cargar creditos, 'D' para descontar creditos o 'X' para finalizar\n")
     while accion.lower() != "x":
         if accion.lower() == "c":
@@ -230,10 +231,10 @@ def historial_monedero() -> [(str,int)]:
             accion=input("Por favor ingrese una letra valida: C, D o X\n")
     return res
 # EJERCICIO 3
-def juego() -> [int]:
-    numeros:[int]=[0,1,2,3,4,5,6,7,10,11,12]
-    NUMno:[int]=[10,11,12]
-    res:[int]=[]
+def juego() -> List[int]:
+    numeros:List[int]=[0,1,2,3,4,5,6,7,10,11,12]
+    NUMno:List[int]=[10,11,12]
+    res:List[int]=[]
     suma:float=0
     while suma < 7.5:
         primerNum=random.choice(numeros)
@@ -251,7 +252,7 @@ def juego() -> [int]:
     return res
 # QUINTA PARTE
 # EJERCICIO 1
-def pertenece_a_cada_uno(s:[[int]],e:int,res:[bool]) -> None:
+def pertenece_a_cada_uno(s:List[List[int]],e:int,res:List[bool]) -> None:
     i:int=0
     for i in range (len(s)):
         if pertenece(s[i], e):
@@ -263,7 +264,7 @@ def pertenece_a_cada_uno(s:[[int]],e:int,res:[bool]) -> None:
 
 # la DIFERENCIA es el asegura sobre la longitud de res, en la version dos tengo que si o si limpiar 'clean' el res para saber que longitud estoy manejando.
 # EJERCICIO 2
-def pertenece_a_cada_uno2 (s:list[list[int]],e:int,res:list[bool])->None: #ver especificacion, no hay nada en salida, el out esta con los parametros
+def pertenece_a_cada_uno2 (s:List[List[int]],e:int,res:List[bool])->None: #ver especificacion, no hay nada en salida, el out esta con los parametros
    # res = [] esto es una refe LOCAL , no me sirve para la variable OUT
    res.clear #(borra todo y me deja la lista vacia) (si es inout no lo limpio)
    # res.append(x ej:True)
@@ -278,7 +279,7 @@ def pertenece_a_cada_uno2 (s:list[list[int]],e:int,res:list[bool])->None: #ver e
    return res
 
 # EJERCICIO 3
-def es_matriz(s:[[int]]) -> bool:
+def es_matriz(s:List[List[int]]) -> bool:
     res:bool=False
     i:int=0
     verdades:int=0
@@ -291,7 +292,7 @@ def es_matriz(s:[[int]]) -> bool:
     return res
 
 # EJERCICIO 4 (la especificacion dice i in range len(res), q onda eso?)
-def filas_ordenadas(m:[[int]],res:[bool]) -> None:
+def filas_ordenadas(m:List[List[int]],res:List[bool]) -> None:
     res.clear()
     i:int=0
     for i in range (len(m)):
