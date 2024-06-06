@@ -215,8 +215,8 @@ def nombres ()->List[str]:
         nombre= input("Ingrese los nombres de los estudiantes. Para finalizar, ingrese 'listo'")
     return res
 # EJERCICIO 2
-def historial_monedero() -> List[(str,int)]:
-    res:List[(str,int)]=[]
+def historial_monedero() -> List[Tuple[str,int]]:
+    res:List[Tuple[str,int]]=[]
     accion=input("Seleccione 'C' para cargar creditos, 'D' para descontar creditos o 'X' para finalizar\n")
     while accion.lower() != "x":
         if accion.lower() == "c":
